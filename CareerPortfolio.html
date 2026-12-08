@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LYLE JOHN M. BACUS | IT Portfolio</title>
+  <meta name="description" content="Portfolio of LYLE JOHN M. BACUS, BS Information Technology student.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ---------- Design tokens: change colors and fonts here ---------- */
+    :root {
+      --paper: #f2f4ef;
+      --ink: #14232b;
+      --muted: #55646b;
+      --pine: #1f5c4d;
+      --sun: #f2b33d;
+      --mist: #dde5df;
+      --radius: 10px;
+      --max: 1060px;
+      --head: "Bricolage Grotesque", system-ui, sans-serif;
+      --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      font-family: var(--body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 1.05rem;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--pine);
+    }
+
+    a:focus-visible,
+    .btn:focus-visible {
+      outline: 3px solid var(--sun);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--head);
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      margin-bottom: 2rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--paper);
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--pine);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      max-width: 52ch;
+      margin: 1.2rem 0 1.8rem;
+      color: var(--muted);
+    }
+
+    .btns {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn.primary:hover {
+      background: var(--pine);
+      border-color: var(--pine);
+    }
+
+    .btn.ghost {
+      color: var(--ink);
+    }
+
+    .btn.ghost:hover {
+      background: var(--mist);
+    }
+
+    .photo {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--pine);
+      color: var(--paper);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1rem;
+      box-shadow: 10px 10px 0 var(--sun);
+      overflow: hidden;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.2);
+      transform-origin: 50% 100%;
+    }
+
+    /* ---------- Projects ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--mist);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card .shot {
+      aspect-ratio: 16 / 9;
+      background: var(--mist);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .card .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Phone/app screenshots: show the whole image, no cropping */
+    .card .shot.phone img {
+      aspect-ratio: 16 / 11;
+    }
+
+    .card .body {
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      flex: 1;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .tags {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tags li {
+      background: var(--mist);
+      border-radius: 999px;
+      padding: 0.1rem 0.7rem;
+      font-size: 0.82rem;
+    }
+
+    .links {
+      margin-top: auto;
+      display: flex;
+      gap: 1rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Skills ---------- */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .skills h3 {
+      margin-bottom: 0.6rem;
+    }
+
+    .skills ul {
+      list-style: none;
+    }
+
+    .skills li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--mist);
+    }
+
+    /* ---------- Timeline ---------- */
+    .timeline {
+      border-left: 3px solid var(--pine);
+      padding-left: 1.6rem;
+      display: grid;
+      gap: 2rem;
+      max-width: 720px;
+    }
+
+    .timeline time {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .timeline p {
+      color: var(--muted);
+    }
+
+    /* ---------- Contact + footer ---------- */
+    .contact {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .contact p {
+      max-width: 50ch;
+      margin-bottom: 1.5rem;
+      color: var(--mist);
+    }
+
+    .contact .btn.primary {
+      background: var(--sun);
+      border-color: var(--sun);
+      color: var(--ink);
+    }
+
+    .contact .btn.ghost {
+      border-color: var(--paper);
+      color: var(--paper);
+    }
+
+    .contact .btn.ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    footer {
+      padding: 1.5rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Assessment ---------- */
+    .assessment {
+      display: block;
+      max-width: 760px;
+      margin-inline: auto;
+      border: 1px solid var(--mist);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .assessment img {
+      width: 100%;
+      height: auto;
+    }
+
+    .note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.8rem;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 760px) {
+      section {
+        padding: 3.2rem 0;
+      }
+
+      .hero .wrap {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .photo {
+        max-width: 260px;
+        aspect-ratio: 1;
+        box-shadow: 6px 6px 0 var(--sun);
+      }
+
+      .nav {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="wrap nav">LYLE JOHN M. BACUS</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#background">Background</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#assessment">Assessment</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO / ABOUT -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Hi, I'm LYLE JOHN M. BACUS. I build apps people can use.</h1>
+          <p>
+            BS Information Technology student at the University of Mindanao in Davao City.
+            I'm looking for an entry-level role in mobile or web development, and I enjoy
+            turning a research idea into a working product.
+          </p>
+          <div class="btns">
+            <a class="btn primary" href="#projects">See my projects</a>
+            <a class="btn ghost" href="Bacus_Resume_3496.pdf" download>Download resume</a>
+          </div>
+        </div>
+        <div class="photo">
+          <img src="images/profile.jpeg" alt="Photo of Lyle John M. Bacus">
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <div class="grid">
+
+          <article class="card">
+            <div class="shot phone"><img src="images/CareMe.png" alt="CareMe app screens"></div>
+            <div class="body">
+              <h3>CareMe</h3>
+              <p>CareMe is a beauty-services marketplace app that connects clients with freelance beauticians, built as
+                a team thesis
+                project with a fair-ranking framework that gives newer beauticians a chance to be seen. I designed
+                several parts of the
+                user interface and built their functionality in Flutter.</p>
+              <ul class="tags">
+                <li>Flutter</li>
+                <li>Dart</li>
+                <li>Supabase</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="shot"><img src="images/POS.png" alt="POS System C# app screens"></div>
+            <div class="body">
+              <h3>POS System C#</h3>
+              <p>Small restaurants often track orders and sales by hand, which is slow and leads to mistakes. I built a
+                Windows desktop
+                point-of-sale system in C# with a SQL database that handles staff login, order taking, and sales records
+                in one place.</p>
+              <ul class="tags">
+                <li>C#</li>
+                <li>SQL</li>
+                <li>Windows Forms</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="shot phone"><img src="images/TodoApp.png" alt="ToDo App screens"></div>
+            <div class="body">
+              <h3>ToDo_App</h3>
+              <p>Keeping track of daily tasks is easier when the app stays simple, so I built a clean to-do app in
+                Flutter and Dart. It
+                shows your progress at a glance, lets you filter tasks by status, and makes adding and checking off
+                tasks quick.</p>
+              <ul class="tags">
+                <li>Flutter</li>
+                <li>Dart</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div>
+            <h3>Languages</h3>
+            <ul>
+              <li>Dart</li>
+              <li>Html,CSS,JavaScript</li>
+              <li>SQL</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Frameworks and tools</h3>
+            <ul>
+              <li>Flutter</li>
+              <li>Supabase</li>
+              <li>Git and GitHub</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Working with others</h3>
+            <ul>
+              <li>Team collaboration</li>
+              <li>Technical writing</li>
+              <li>Research and documentation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION + EXPERIENCE -->
+    <section id="background">
+      <div class="wrap">
+        <h2>Background</h2>
+        <div class="timeline">
+          <div>
+            <time>2022 to present</time>
+            <h3>BS Information Technology, University of Mindanao</h3>
+            <p>
+              Thesis project: CareMe, a beauty-services marketplace app built with a team. Student athlete and
+              volleyball player for the department (1st to 4th year), balancing training and
+              competitions with my studies.</p>
+          </div>
+          <div>
+            <time>2023-2024</time>
+            <h3>Work Experience: Service Crew</h3>
+            <p>Prepared and cooked pizzas to quality and presentation standards in a fast-paced kitchen.
+              I worked with the team to fill orders on time, kept tools clean and organized during peak hours,
+              and helped with inventory and ingredient
+              prep.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSESSMENT -->
+    <section id="assessment">
+      <div class="wrap">
+        <h2>Assessment Test Result</h2>
+        <a class="assessment" href="Bacus_UMEduMetrics.pdf" target="_blank" rel="noopener">
+          <img src="Bacus_UMEduMetrics.pdf" alt="Career Assessment Test Result of Lyle John M. Bacus">
+        </a>
+        <p class="note">Click the image to view it in full size.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Let's work together</h2>
+        <p>I'm open to internships and entry-level roles. The fastest way to reach me is email.</p>
+        <div class="btns">
+          <a class="btn primary" href="mailto:l.bacus.527321@umindanao.edu.ph">l.bacus.527321@umindanao.edu.ph</a>
+          <a class="btn ghost" href="https://github.com/panahoor01">GitHub</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/lyle-john-bacus-924180451">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+
+
+  </main>
+
+  </main>
+
+  <footer>
+    <div class="wrap">&copy; 2026 LYLE JOHN M. BACUS</div>
+  </footer>
+
+</body>
+
+</html>
