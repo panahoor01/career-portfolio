@@ -1,0 +1,390 @@
+/* ---------- Design tokens: change colors and fonts here ---------- */
+:root {
+    --paper: #f2f4ef;
+    --ink: #14232b;
+    --muted: #55646b;
+    --pine: #1f5c4d;
+    --sun: #f2b33d;
+    --mist: #dde5df;
+    --radius: 10px;
+    --max: 1060px;
+    --head: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+}
+
+body {
+    font-family: var(--body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 1.05rem;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--pine);
+}
+
+a:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--sun);
+    outline-offset: 3px;
+}
+
+.wrap {
+    width: min(100% - 2.5rem, var(--max));
+    margin-inline: auto;
+}
+
+section {
+    padding: 4.5rem 0;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--head);
+    line-height: 1.15;
+}
+
+h2 {
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    margin-bottom: 2rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+/* ---------- Header ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid var(--mist);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--pine);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    padding: 5rem 0 4rem;
+}
+
+.hero .wrap {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: clamp(2.4rem, 7vw, 4.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.hero p {
+    max-width: 52ch;
+    margin: 1.2rem 0 1.8rem;
+    color: var(--muted);
+}
+
+.btns {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.4rem;
+    border-radius: var(--radius);
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--ink);
+}
+
+.btn.primary {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.btn.primary:hover {
+    background: var(--pine);
+    border-color: var(--pine);
+}
+
+.btn.ghost {
+    color: var(--ink);
+}
+
+.btn.ghost:hover {
+    background: var(--mist);
+}
+
+.photo {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--pine);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 1rem;
+    box-shadow: 10px 10px 0 var(--sun);
+    overflow: hidden;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.2);
+    transform-origin: 50% 100%;
+}
+
+/* ---------- Projects ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--mist);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card .shot {
+    aspect-ratio: 16 / 9;
+    background: var(--mist);
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.card .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Phone/app screenshots: show the whole image, no cropping */
+.card .shot.phone img {
+    aspect-ratio: 16 / 11;
+}
+
+.card .body {
+    padding: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    flex: 1;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 0.97rem;
+}
+
+.tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.tags li {
+    background: var(--mist);
+    border-radius: 999px;
+    padding: 0.1rem 0.7rem;
+    font-size: 0.82rem;
+}
+
+.links {
+    margin-top: auto;
+    display: flex;
+    gap: 1rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+/* ---------- Skills ---------- */
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+}
+
+.skills h3 {
+    margin-bottom: 0.6rem;
+}
+
+.skills ul {
+    list-style: none;
+}
+
+.skills li {
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--mist);
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+    border-left: 3px solid var(--pine);
+    padding-left: 1.6rem;
+    display: grid;
+    gap: 2rem;
+    max-width: 720px;
+}
+
+.timeline time {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.timeline p {
+    color: var(--muted);
+}
+
+/* ---------- Contact + footer ---------- */
+.contact {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.contact p {
+    max-width: 50ch;
+    margin-bottom: 1.5rem;
+    color: var(--mist);
+}
+
+.contact .btn.primary {
+    background: var(--sun);
+    border-color: var(--sun);
+    color: var(--ink);
+}
+
+.contact .btn.ghost {
+    border-color: var(--paper);
+    color: var(--paper);
+}
+
+.contact .btn.ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+footer {
+    padding: 1.5rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* ---------- Assessment ---------- */
+.assessment {
+    display: block;
+    max-width: 760px;
+    margin-inline: auto;
+    border: 1px solid var(--mist);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #fff;
+}
+
+.assessment img {
+    width: 100%;
+    height: auto;
+}
+
+.note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.8rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+    section {
+        padding: 3.2rem 0;
+    }
+
+    .hero .wrap {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .photo {
+        max-width: 260px;
+        aspect-ratio: 1;
+        box-shadow: 6px 6px 0 var(--sun);
+    }
+
+    .nav {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
